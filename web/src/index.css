@@ -117,3 +117,14 @@ input:focus {
   opacity: 1;
   transition: max-height 0.3s ease-out, opacity 0.2s ease-out;
 }
+
+/* iOS zooms the page when a focused field's text is under 16px, and the bars move
+   off screen. Touch screens only; larger fields keep their size. */
+@layer base {
+  @media (pointer: coarse) {
+    input, select, textarea { font-size: max(16px, 1rem); }
+  }
+}
+@media (pointer: coarse) {
+  :is(input, select, textarea):is(.text-xs, .text-sm, [class*="text-[0."]) { font-size: max(16px, 1rem); }
+}
